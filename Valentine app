@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarah ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9ecf, #ffc3e6);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      max-width: 350px;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4da6;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s ease;
+    }
+
+    .yes {
+      background-color: #ff4da6;
+      color: white;
+    }
+
+    .no {
+      background-color: #eee;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 id="message">Hey Sarah 💕</h1>
+    <button onclick="nextMessage()">Next 💌</button>
+  </div>
+
+  <script>
+    const messages = [
+      "Hey Sarah 💕",
+      "I made you something special...",
+      "Because you deserve the whole world 🌎",
+      "But since Amazon was out of stock...",
+      "You get this cute little app made just for you 😌",
+      "Sarah, will you be my Valentine? 💘"
+    ];
+
+    let index = 0;
+
+    function nextMessage() {
+      index++;
+      if (index < messages.length) {
+        document.getElementById("message").innerText = messages[index];
+      }
+
+      if (index === messages.length - 1) {
+        document.querySelector("button").style.display = "none";
+        showButtons();
+      }
+    }
+
+    function showButtons() {
+      const card = document.querySelector(".card");
+
+      const yesBtn = document.createElement("button");
+      yesBtn.innerText = "Yes 😍";
+      yesBtn.className = "yes";
+      yesBtn.onclick = () => alert("YAY!!! I knew it Sarah 😍💖 I love you! - Cody ❤️");
+
+      const noBtn = document.createElement("button");
+      noBtn.innerText = "No 🙃";
+      noBtn.className = "no";
+      moveButton(noBtn);
+      noBtn.onmouseover = () => moveButton(noBtn);
+
+      card.appendChild(yesBtn);
+      card.appendChild(noBtn);
+
+      startHearts();
+    }
+
+    function moveButton(btn) {
+      btn.style.top = Math.random() * 200 + "px";
+      btn.style.left = Math.random() * 200 + "px";
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
